@@ -2,11 +2,14 @@ const express = require('express');
 const router = express.Router();
 const axios = require('axios');
 
-const TMDB_API_KEY = process.env.TMDB_API_KEY || 'af1b71222807c315af18609d22be4cb3';
+const TMDB_API_KEY = process.env.TMDB_API_KEY || '';
 const TMDB_BASE_URL = 'https://api.themoviedb.org/3';
 
 // Helper function to make TMDB API calls
 async function tmdbRequest(endpoint, params = {}) {
+  if (!TMDB_API_KEY) {
+    throw new Error('TMDB_API_KEY is not set on the server');
+  }
   try {
     const response = await axios.get(`${TMDB_BASE_URL}${endpoint}`, {
       params: {

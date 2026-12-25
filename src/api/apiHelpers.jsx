@@ -4,7 +4,10 @@ import { supabase } from '../services/supabase';
 
 export const BASE_URL = 'https://api.youvies.online/youvies/v1';
 export const TMDB_BASE_URL = 'https://api.themoviedb.org/3';
-export const TMDB_API_KEY = 'af1b71222807c315af18609d22be4cb3';
+export const TMDB_API_KEY = import.meta.env.VITE_TMDB_API_KEY || '';
+if (!TMDB_API_KEY) {
+  console.error('VITE_TMDB_API_KEY is not set, so films and series cannot load. See .env.example.');
+}
 //export const BASE_URL = 'http://localhost:5001/youvies/v1';
 
 // Create axios instance for backend API calls

@@ -1,6 +1,6 @@
 const axios = require('axios');
 
-const TMDB_API_KEY = 'af1b71222807c315af18609d22be4cb3';
+const TMDB_API_KEY = process.env.TMDB_API_KEY || '';
 
 /**
  * Validates a TMDB ID by making a request to TMDB API
@@ -9,6 +9,10 @@ const TMDB_API_KEY = 'af1b71222807c315af18609d22be4cb3';
  * @returns {Promise<{valid: boolean, data?: object, error?: string}>}
  */
 async function validateTMDBId(tmdbId, contentType) {
+  if (!TMDB_API_KEY) {
+    throw new Error('TMDB_API_KEY is not set on the server');
+  }
+
   try {
     // Map content type to TMDB endpoint
     let endpoint;
