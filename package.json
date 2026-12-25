@@ -4,7 +4,7 @@
   "private": true,
   "homepage": "https://youvies.online",
   "engines": {
-    "node": "20.14.0"
+    "node": "24.x"
   },
   "dependencies": {
     "@consumet/extensions": "^1.8.1",
